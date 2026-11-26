@@ -1181,6 +1181,226 @@ html, body {
 }
 
 /* ==========================================================================
+   PAGE 1: SEALED 3D PINK ENVELOPE COVER
+   ========================================================================== */
+.book-container.envelope-mode {
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  padding: 0;
+}
+
+.book-container.envelope-mode .book-spine,
+.book-container.envelope-mode .ribbon-bookmark,
+.book-container.envelope-mode .book-corner-sticker,
+.book-container.envelope-mode .book-nav-bar {
+  display: none;
+}
+
+.book-container.envelope-mode .book-spread {
+  background: transparent;
+  box-shadow: none;
+  overflow: visible;
+}
+
+.cover-envelope-page.active {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 600px;
+}
+
+.cover-envelope-stage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 28px;
+  perspective: 1800px;
+  width: 100%;
+  max-width: 720px;
+  padding: 20px;
+}
+
+.cover-envelope {
+  position: relative;
+  width: 100%;
+  max-width: 680px;
+  height: 440px;
+  background: linear-gradient(145deg, #f783ac 0%, #d6336c 100%);
+  border-radius: 14px;
+  box-shadow: 0 30px 70px rgba(45, 5, 22, 0.55), 0 0 0 2px rgba(255, 215, 140, 0.55);
+  transform-style: preserve-3d;
+  transition: transform 0.6s ease;
+}
+
+.cover-envelope:hover {
+  transform: translateY(-4px);
+}
+
+.env-back-liner {
+  position: absolute;
+  inset: 0;
+  border-radius: 14px;
+  background: radial-gradient(circle at 50% 40%, #ffdeeb 0%, #f06595 100%);
+  overflow: hidden;
+  z-index: 1;
+}
+
+.env-peeking-card {
+  position: absolute;
+  top: 24px;
+  left: 30px;
+  right: 30px;
+  bottom: 20px;
+  background: #fffbfd;
+  border: 2px solid var(--gold-main);
+  border-radius: 10px;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding-top: 28px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+  transition: transform 0.75s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.peeking-script {
+  font-family: var(--font-script);
+  font-size: 2.6rem;
+  color: var(--burgundy-main);
+}
+
+.cover-envelope.opening .env-peeking-card {
+  transform: translateY(-95px);
+}
+
+/* Left & Right Side Flaps */
+.env-pocket-left {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, #f06595 0%, #c2255c 100%);
+  clip-path: polygon(0 0, 52% 52%, 0 100%);
+  border-radius: 14px 0 0 14px;
+  z-index: 3;
+  pointer-events: none;
+}
+
+.env-pocket-right {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(225deg, #f06595 0%, #c2255c 100%);
+  clip-path: polygon(100% 0, 48% 52%, 100% 100%);
+  border-radius: 0 14px 14px 0;
+  z-index: 3;
+  pointer-events: none;
+}
+
+/* Bottom Folded Flap with Address Block */
+.env-pocket-bottom {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, #e64980 0%, #b82356 100%);
+  clip-path: polygon(0 100%, 50% 42%, 100% 100%);
+  border-radius: 0 0 14px 14px;
+  z-index: 4;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding-bottom: 24px;
+  box-shadow: inset 0 6px 20px rgba(255, 255, 255, 0.18);
+}
+
+.env-address-block {
+  text-align: center;
+  color: #fff;
+  padding: 0 24px;
+  z-index: 5;
+}
+
+.env-address-block .vintage-badge {
+  background: rgba(255, 255, 255, 0.18);
+  color: #ffe599;
+  border: 1px solid rgba(255, 229, 153, 0.4);
+  margin: 0 auto 6px;
+}
+
+.env-recipient-script {
+  font-family: var(--font-script);
+  font-size: 3.3rem;
+  font-weight: 400;
+  line-height: 1.05;
+  color: #fff;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
+}
+
+.env-subhead-gold {
+  font-family: var(--font-serif);
+  font-size: 0.9rem;
+  letter-spacing: 0.22em;
+  color: var(--gold-bright);
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+
+.env-hint-text {
+  font-size: 0.78rem;
+  color: rgba(255, 255, 255, 0.9);
+  letter-spacing: 0.04em;
+}
+
+/* 3D Triangular Top Flap */
+.env-top-flap {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 58%;
+  transform-origin: top center;
+  transform-style: preserve-3d;
+  transition: transform 0.75s cubic-bezier(0.25, 1, 0.5, 1);
+  z-index: 6;
+  pointer-events: none;
+}
+
+.env-flap-triangle {
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(180deg, #ff7aa8 0%, #d6336c 100%);
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+  border-top-left-radius: 14px;
+  border-top-right-radius: 14px;
+  filter: drop-shadow(0 8px 16px rgba(60, 5, 25, 0.35));
+}
+
+.cover-envelope.opening .env-top-flap {
+  transform: rotateX(175deg);
+  z-index: 0;
+}
+
+/* Wax Seal Centered on Envelope Flap Tip */
+.env-wax-seal {
+  position: absolute;
+  top: 54%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 8;
+}
+
+.env-wax-seal:hover {
+  transform: translate(-50%, -50%) scale(1.08) rotate(-3deg);
+}
+
+.cover-envelope.opening .env-wax-seal {
+  opacity: 0;
+  transform: translate(-50%, -50%) scale(1.25);
+  pointer-events: none;
+}
+
+.env-open-btn {
+  padding: 12px 32px;
+  font-size: 0.95rem;
+}
+
+/* ==========================================================================
    FRAME 1: COVER RIGHT FLAP (Velvet Card Front)
    ========================================================================== */
 .cover-card-half {

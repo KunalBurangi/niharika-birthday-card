@@ -182,6 +182,9 @@ document.addEventListener('DOMContentLoaded', () => {
   const flipperBack = document.getElementById('flipper-back');
   let isPageTurning = false;
 
+  const bookContainer = document.getElementById('book-container');
+  const coverEnvelope = document.getElementById('cover-envelope');
+
   function goToPage(pageNumber) {
     if (pageNumber < 1 || pageNumber > totalPages || pageNumber === currentPage || isPageTurning) return;
     isPageTurning = true;
@@ -190,11 +193,15 @@ document.addEventListener('DOMContentLoaded', () => {
     const oldPage = currentPage;
     currentPage = pageNumber;
 
+    if (bookContainer) {
+      bookContainer.classList.toggle('envelope-mode', currentPage === 1);
+    }
+
     const oldPageEl = document.querySelector(`.spread-page[data-page="${oldPage}"]`);
     const newPageEl = document.querySelector(`.spread-page[data-page="${currentPage}"]`);
 
-    // Prepare 3D leaf faces
-    if (pageFlipper && oldPageEl && newPageEl) {
+    // Prepare 3D leaf faces (only between 2-page spreads; Envelope <-> Book transitions directly)
+    if (pageFlipper && oldPageEl && newPageEl && oldPage !== 1 && currentPage !== 1) {
       // Remove previous clones
       const oldFrontContent = flipperFront.querySelector('.flipper-clone');
       if (oldFrontContent) oldFrontContent.remove();
@@ -294,18 +301,17 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 
-  // Cover interactions: Break Seal & Unfold
+  // Cover Envelope interactions: Break Seal, Lift 3D Flap & Open Book
   function handleCoverUnfold() {
+    if (isPageTurning) return;
     playWaxCrackSound();
     createSealParticles();
-    mainWaxSeal.style.transform = 'scale(1.2) rotate(15deg)';
-    mainWaxSeal.style.opacity = '0.5';
+    if (coverEnvelope) coverEnvelope.classList.add('opening');
 
     setTimeout(() => {
       goToPage(2);
-      mainWaxSeal.style.transform = '';
-      mainWaxSeal.style.opacity = '1';
-    }, 450);
+      if (coverEnvelope) coverEnvelope.classList.remove('opening');
+    }, 800);
   }
 
   if (mainWaxSeal) mainWaxSeal.addEventListener('click', handleCoverUnfold);

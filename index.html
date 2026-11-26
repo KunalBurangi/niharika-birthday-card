@@ -43,7 +43,7 @@
     </div>
 
     <!-- Realistic Book Container -->
-    <div class="book-container" id="book-container">
+    <div class="book-container envelope-mode" id="book-container">
       <div class="book-spine"></div>
       <div class="ribbon-bookmark"></div>
       <span class="book-corner-sticker bcs-tl" aria-hidden="true">🎈</span>
@@ -55,60 +55,48 @@
       <div class="book-spread" id="book-spread">
 
         <!-- ==============================================
-             PAGE 1: COVER SPREAD
+             PAGE 1: SEALED PINK ENVELOPE
              ============================================== -->
-        <section class="spread-page active" data-page="1">
-          <!-- Left Cover Flap: Special Delivery Notice -->
-          <div class="page-half left-page cover-intro">
-            <div class="page-texture"></div>
-            <div class="page-inner">
-              <div class="vintage-badge">A SPECIAL DELIVERY</div>
-              <h4 class="cover-date" id="cover-date-text">NOVEMBER 30TH • EDITION 2026</h4>
-              <div class="divider-ornament">❦</div>
-              <p class="intro-quote">“To the sweetest girl in the entire universe...”</p>
-              
-              <div class="intro-letter-card">
-                <p>Inside this handcrafted digital folio lies a collection of little moments, forgotten snapshots, sealed promises, and a wish waiting for you to ignite.</p>
-                <p class="handwritten-hint">Take your time, turn each page, and remember just how endlessly cherished you are.</p>
-              </div>
-
-              <div class="book-colophon">
-                <span class="colophon-star">✦</span>
-                <p>Hand-bound with boundless love & devotion<br>November Keepsake Edition</p>
-              </div>
-            </div>
-          </div>
-
-          <!-- Right Cover Flap: The Velvet Card Front -->
-          <div class="page-half right-page cover-card-half">
-            <div class="corner-bracket top-left"></div>
-            <div class="corner-bracket top-right"></div>
-            <div class="corner-bracket bottom-left"></div>
-            <div class="corner-bracket bottom-right"></div>
-            
-            <div class="velvet-card" id="velvet-cover-card">
-              <div class="card-border-gold"></div>
-              <div class="card-inner-frame">
-                <div class="card-filigree">✧ ✦ ✧</div>
-                <h1 class="script-title">Happy Birthday</h1>
-                <h2 class="subhead-gold" id="cover-recipient-subhead">MY PRECIOUS ONE</h2>
-                
-                <div class="wax-seal-wrapper">
-                  <div class="wax-seal" id="main-wax-seal" title="Click to break seal and begin">
-                    <div class="seal-inner">
-                      <div class="seal-heart">♥</div>
-                      <div class="seal-text">BREAK SEAL</div>
-                    </div>
-                  </div>
+        <section class="spread-page cover-envelope-page active" data-page="1">
+          <div class="cover-envelope-stage">
+            <div class="cover-envelope" id="cover-envelope">
+              <!-- Envelope Back & Inner Gold Lining -->
+              <div class="env-back-liner">
+                <div class="env-peeking-card">
+                  <span class="peeking-script">Happy Birthday, Niharika</span>
                 </div>
+              </div>
 
-                <p class="unfold-prompt">Click the seal or turn page to unfold Chapter One ✦</p>
-                <button class="pill-btn burgundy-pill" id="unfold-btn">
-                  <span>Open Keepsake Card</span>
-                  <span class="arrow">→</span>
-                </button>
+              <!-- Envelope Side & Bottom Folded Flaps -->
+              <div class="env-pocket-left"></div>
+              <div class="env-pocket-right"></div>
+              <div class="env-pocket-bottom">
+                <div class="env-address-block">
+                  <div class="vintage-badge">A SPECIAL DELIVERY • <span id="cover-date-text">NOVEMBER 30TH</span></div>
+                  <h1 class="env-recipient-script">Happy Birthday</h1>
+                  <h2 class="env-subhead-gold" id="cover-recipient-subhead">MY PRECIOUS ONE • NIHARIKA</h2>
+                  <p class="env-hint-text">Tap the wax seal to open your birthday keepsake ✦</p>
+                </div>
+              </div>
+
+              <!-- 3D Triangular Top Flap -->
+              <div class="env-top-flap" id="env-top-flap">
+                <div class="env-flap-triangle"></div>
+              </div>
+
+              <!-- 3D Wax Seal on the Flap Tip -->
+              <div class="wax-seal env-wax-seal" id="main-wax-seal" title="Click to break seal and open envelope">
+                <div class="seal-inner">
+                  <div class="seal-heart">♥</div>
+                  <div class="seal-text">BREAK SEAL</div>
+                </div>
               </div>
             </div>
+
+            <button class="pill-btn burgundy-pill env-open-btn" id="unfold-btn">
+              <span>Open Envelope</span>
+              <span class="arrow">→</span>
+            </button>
           </div>
         </section>
 

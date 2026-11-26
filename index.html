@@ -1,0 +1,821 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>A Special Keepsake • Happy Birthday Niharika</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Montserrat:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Ambient Audio Synthesizer / Audio Element -->
+  <audio id="bg-audio" loop preload="none"></audio>
+
+  <!-- Top Floating App Bar -->
+  <header class="app-bar">
+    <div class="edition-tag">
+      <span class="icon">✦</span>
+      <span class="text" id="edition-badge">NOVEMBER 30TH • KEEPSAKE EDITION</span>
+    </div>
+    <div class="app-actions">
+      <button class="icon-btn" id="fullscreen-btn" title="Toggle Fullscreen">
+        <span class="icon">⛶</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Main Book Stage -->
+  <main class="stage">
+    <!-- Floating Balloons & Birthday Stickers Background Layer -->
+    <div class="birthday-stickers-bg" aria-hidden="true">
+      <span class="bday-sticker bs-1">🎈</span>
+      <span class="bday-sticker bs-2">🎂</span>
+      <span class="bday-sticker bs-3">🎈</span>
+      <span class="bday-sticker bs-4">🧁</span>
+      <span class="bday-sticker bs-5">🎉</span>
+      <span class="bday-sticker bs-6">🎈</span>
+      <span class="bday-sticker bs-7">🎁</span>
+      <span class="bday-sticker bs-8">🎀</span>
+      <span class="bday-sticker bs-9">💖</span>
+      <span class="bday-sticker bs-10">🎈</span>
+    </div>
+
+    <!-- Realistic Book Container -->
+    <div class="book-container" id="book-container">
+      <div class="book-spine"></div>
+      <div class="ribbon-bookmark"></div>
+      <span class="book-corner-sticker bcs-tl" aria-hidden="true">🎈</span>
+      <span class="book-corner-sticker bcs-tr" aria-hidden="true">🎂</span>
+      <span class="book-corner-sticker bcs-bl" aria-hidden="true">🧁</span>
+      <span class="book-corner-sticker bcs-br" aria-hidden="true">🎁</span>
+
+      <!-- Book Spread Wrapper -->
+      <div class="book-spread" id="book-spread">
+
+        <!-- ==============================================
+             PAGE 1: COVER SPREAD
+             ============================================== -->
+        <section class="spread-page active" data-page="1">
+          <!-- Left Cover Flap: Special Delivery Notice -->
+          <div class="page-half left-page cover-intro">
+            <div class="page-texture"></div>
+            <div class="page-inner">
+              <div class="vintage-badge">A SPECIAL DELIVERY</div>
+              <h4 class="cover-date" id="cover-date-text">NOVEMBER 30TH • EDITION 2026</h4>
+              <div class="divider-ornament">❦</div>
+              <p class="intro-quote">“To the sweetest girl in the entire universe...”</p>
+              
+              <div class="intro-letter-card">
+                <p>Inside this handcrafted digital folio lies a collection of little moments, forgotten snapshots, sealed promises, and a wish waiting for you to ignite.</p>
+                <p class="handwritten-hint">Take your time, turn each page, and remember just how endlessly cherished you are.</p>
+              </div>
+
+              <div class="book-colophon">
+                <span class="colophon-star">✦</span>
+                <p>Hand-bound with boundless love & devotion<br>November Keepsake Edition</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Cover Flap: The Velvet Card Front -->
+          <div class="page-half right-page cover-card-half">
+            <div class="corner-bracket top-left"></div>
+            <div class="corner-bracket top-right"></div>
+            <div class="corner-bracket bottom-left"></div>
+            <div class="corner-bracket bottom-right"></div>
+            
+            <div class="velvet-card" id="velvet-cover-card">
+              <div class="card-border-gold"></div>
+              <div class="card-inner-frame">
+                <div class="card-filigree">✧ ✦ ✧</div>
+                <h1 class="script-title">Happy Birthday</h1>
+                <h2 class="subhead-gold" id="cover-recipient-subhead">MY PRECIOUS ONE</h2>
+                
+                <div class="wax-seal-wrapper">
+                  <div class="wax-seal" id="main-wax-seal" title="Click to break seal and begin">
+                    <div class="seal-inner">
+                      <div class="seal-heart">♥</div>
+                      <div class="seal-text">BREAK SEAL</div>
+                    </div>
+                  </div>
+                </div>
+
+                <p class="unfold-prompt">Click the seal or turn page to unfold Chapter One ✦</p>
+                <button class="pill-btn burgundy-pill" id="unfold-btn">
+                  <span>Open Keepsake Card</span>
+                  <span class="arrow">→</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==============================================
+             PAGE 2: AUTOMATIC MEMORY TIMELINE SPREAD
+             ============================================== -->
+        <section class="spread-page" data-page="2">
+          <!-- Left Page: Milestone Photo + Timeline Bar -->
+          <div class="page-half left-page memory-left timeline-page">
+            <div class="page-texture"></div>
+            <div class="corner-bracket top-left"></div>
+            <div class="page-inner timeline-inner">
+              <div class="page-meta">
+                <span class="tag">PAGE 2 • TIMELINE OF NIHARIKA</span>
+                <span class="era-tag milestone-pill-active" id="timeline-milestone-label">🎂 1st Birthday</span>
+              </div>
+
+              <div class="album-photo-frame">
+                <img id="timeline-photo-left" class="album-photo" src="assets/photos/1st-bday.jpeg" alt="Timeline Memory Left">
+              </div>
+
+              <!-- Automatic Milestone Timeline Scrubber -->
+              <div class="timeline-track-wrap">
+                <div class="timeline-track-header">
+                  <span class="timeline-auto-status" id="timeline-auto-status">✦ Playing Memories Automatically</span>
+                  <button type="button" class="timeline-pause-btn" id="timeline-pause-btn" title="Pause or Resume Slideshow">⏸ Pause</button>
+                </div>
+                <div class="timeline-bar">
+                  <div class="timeline-bar-fill" id="timeline-bar-fill"></div>
+                </div>
+                <div class="timeline-milestones" id="timeline-milestones">
+                  <button type="button" class="milestone-step active" data-milestone="0">
+                    <span class="m-dot"></span>
+                    <span class="m-label">1st Bday</span>
+                  </button>
+                  <button type="button" class="milestone-step" data-milestone="1">
+                    <span class="m-dot"></span>
+                    <span class="m-label">3rd–4th Bday</span>
+                  </button>
+                  <button type="button" class="milestone-step" data-milestone="2">
+                    <span class="m-dot"></span>
+                    <span class="m-label">18th–20th</span>
+                  </button>
+                  <button type="button" class="milestone-step" data-milestone="3">
+                    <span class="m-dot"></span>
+                    <span class="m-label">22nd–25th</span>
+                  </button>
+                  <button type="button" class="milestone-step" data-milestone="4">
+                    <span class="m-dot"></span>
+                    <span class="m-label">Us ♡</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Page: Paired Large Album Photo -->
+          <div class="page-half right-page memory-right timeline-page">
+            <div class="page-texture"></div>
+            <div class="corner-bracket top-right"></div>
+            <div class="page-inner timeline-inner">
+              <div class="page-meta">
+                <span class="tag" id="timeline-chapter-subtitle">GROWING UP GORGEOUS</span>
+                <span class="era-tag" id="timeline-counter-text">1 / 16</span>
+              </div>
+
+              <div class="album-photo-frame album-photo-frame-tall">
+                <img id="timeline-photo-right" class="album-photo" src="assets/photos/1st-bday-with-papa.jpeg" alt="Timeline Memory Right">
+              </div>
+
+              <p class="timeline-quote" id="timeline-quote">“Every chapter of your life led right to this moment — and my favorite chapter is us.”</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==============================================
+             PAGE 3: HEART ENVELOPES & HEART POSTCARDS
+             ============================================== -->
+        <section class="spread-page" data-page="3">
+          <!-- Left Page: Heart Envelopes 01 & 02 -->
+          <div class="page-half left-page secrets-left">
+            <div class="page-texture"></div>
+            <div class="corner-bracket top-left"></div>
+            <div class="page-inner">
+              <div class="page-meta">
+                <span class="tag">PAGE 3 • LITTLE SECRETS & PROMISES</span>
+                <span class="era-tag">CHAPTER III</span>
+              </div>
+
+              <h2 class="serif-headline">Handwritten Keepsakes</h2>
+              <p class="chapter-quote">“Break the wax seal on each heart envelope to open private postcards written just for you.”</p>
+
+              <div class="heart-envelopes-grid">
+                <!-- Heart Envelope 1 -->
+                <div class="heart-env-card" data-letter="low-days">
+                  <svg class="heart-env-svg" viewBox="0 0 220 198" aria-hidden="true">
+                    <path d="M110 190 C110 190 10 128 10 62 C10 28 38 8 70 8 C90 8 103 20 110 32 C117 20 130 8 150 8 C182 8 210 28 210 62 C210 128 110 190 110 190 Z"
+                          fill="#fffdf9" stroke="#d4af37" stroke-width="3"/>
+                    <path d="M10 62 L110 118 L210 62" fill="none" stroke="rgba(128,24,48,0.22)" stroke-width="1.5"/>
+                  </svg>
+                  <div class="heart-env-inner">
+                    <span class="env-tag pink">№ 01 • For Low Days</span>
+                    <h3 class="heart-env-title">“Open When...”</h3>
+                    <p class="heart-env-excerpt">You need a gentle reminder of how loved you are...</p>
+                    <button type="button" class="pill-btn envelope-btn burgundy-pill" data-letter="low-days">
+                      <span>♥ Break Seal</span>
+                    </button>
+                  </div>
+                </div>
+
+                <!-- Heart Envelope 2 -->
+                <div class="heart-env-card" data-letter="giggle">
+                  <svg class="heart-env-svg" viewBox="0 0 220 198" aria-hidden="true">
+                    <path d="M110 190 C110 190 10 128 10 62 C10 28 38 8 70 8 C90 8 103 20 110 32 C117 20 130 8 150 8 C182 8 210 28 210 62 C210 128 110 190 110 190 Z"
+                          fill="#fffdf9" stroke="#d4af37" stroke-width="3"/>
+                    <path d="M10 62 L110 118 L210 62" fill="none" stroke="rgba(128,24,48,0.22)" stroke-width="1.5"/>
+                  </svg>
+                  <div class="heart-env-inner">
+                    <span class="env-tag gold">№ 02 • Giggle Therapy</span>
+                    <h3 class="heart-env-title">“Open When...”</h3>
+                    <p class="heart-env-excerpt">You want a silly laugh &amp; an inside joke...</p>
+                    <button type="button" class="pill-btn envelope-btn gold-pill" data-letter="giggle">
+                      <span>✦ Read Note</span>
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="envelope-ribbon-footer">
+                <span>• RIBBON THREADED • FOLIO III</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Page: Heart Envelopes 03 & 04 (Replacing Golden Surprises) -->
+          <div class="page-half right-page secrets-right">
+            <div class="page-texture"></div>
+            <div class="corner-bracket top-right"></div>
+            <div class="page-inner">
+              <div class="page-meta">
+                <span class="tag">FROM MY HEART TO YOURS</span>
+                <span class="era-tag">KEEPSAKE POSTCARDS</span>
+              </div>
+
+              <h2 class="serif-headline">Notes &amp; Promises</h2>
+              <p class="chapter-quote">“A couple more heart-sealed postcards tucked away for every tomorrow we share.”</p>
+
+              <div class="heart-envelopes-grid">
+                <!-- Heart Envelope 3 -->
+                <div class="heart-env-card" data-letter="promise">
+                  <svg class="heart-env-svg" viewBox="0 0 220 198" aria-hidden="true">
+                    <path d="M110 190 C110 190 10 128 10 62 C10 28 38 8 70 8 C90 8 103 20 110 32 C117 20 130 8 150 8 C182 8 210 28 210 62 C210 128 110 190 110 190 Z"
+                          fill="#fffdf9" stroke="#d4af37" stroke-width="3"/>
+                    <path d="M10 62 L110 118 L210 62" fill="none" stroke="rgba(128,24,48,0.22)" stroke-width="1.5"/>
+                  </svg>
+                  <div class="heart-env-inner">
+                    <span class="env-tag pink">№ 03 • Forever Promise</span>
+                    <h3 class="heart-env-title">“My Promise...”</h3>
+                    <p class="heart-env-excerpt">What I promise you for this year &amp; every year after...</p>
+                    <button type="button" class="pill-btn envelope-btn burgundy-pill" data-letter="promise">
+                      <span>♥ Break Seal</span>
+                    </button>
+                  </div>
+                </div>
+
+                <!-- Heart Envelope 4 -->
+                <div class="heart-env-card" data-letter="adore">
+                  <svg class="heart-env-svg" viewBox="0 0 220 198" aria-hidden="true">
+                    <path d="M110 190 C110 190 10 128 10 62 C10 28 38 8 70 8 C90 8 103 20 110 32 C117 20 130 8 150 8 C182 8 210 28 210 62 C210 128 110 190 110 190 Z"
+                          fill="#fffdf9" stroke="#d4af37" stroke-width="3"/>
+                    <path d="M10 62 L110 118 L210 62" fill="none" stroke="rgba(128,24,48,0.22)" stroke-width="1.5"/>
+                  </svg>
+                  <div class="heart-env-inner">
+                    <span class="env-tag gold">№ 04 • Birthday Wish</span>
+                    <h3 class="heart-env-title">“Why You...”</h3>
+                    <p class="heart-env-excerpt">A little note on why you make every day brighter...</p>
+                    <button type="button" class="pill-btn envelope-btn gold-pill" data-letter="adore">
+                      <span>✦ Read Note</span>
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="scratch-guarantee">
+                <span>✦ ETERNAL GUARANTEE: 100% devotion • Valid for eternity ✦</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==============================================
+             PAGE 4: MAKE A WISH & BLOW THE CANDLES
+             ============================================== -->
+        <section class="spread-page" data-page="4">
+          <!-- Left Page: Heartfelt Letter -->
+          <div class="page-half left-page finale-left">
+            <div class="page-texture"></div>
+            <div class="corner-bracket top-left"></div>
+            <div class="page-inner">
+              <div class="page-meta">
+                <span class="tag">THE GRAND FINALE</span>
+                <span class="era-tag">FOLIO № 04</span>
+              </div>
+
+              <h2 class="serif-headline">Close Your Eyes, Make a Wish...</h2>
+              <p class="script-accent">and Blow Out the Candles</p>
+
+              <!-- Polaroid: Birthday Girl -->
+              <div class="polaroid-wrapper finale-polaroid">
+                <div class="washi-tape washi-gold top-tape"></div>
+                <div class="polaroid-card">
+                  <div class="polaroid-img-box">
+                    <img id="finale-img" src="assets/photos/2025-bday.jpeg" alt="Another Golden Year">
+                    <button class="swap-img-btn" data-target="finale-img" title="Click to replace with your photo">📷 Change Photo</button>
+                  </div>
+                  <div class="polaroid-caption">
+                    <strong class="caption-title" id="finale-caption-title">Another golden year of you.</strong>
+                  </div>
+                </div>
+              </div>
+
+              <!-- The Love Letter -->
+              <div class="heartfelt-letter-box" id="heartfelt-letter-container">
+                <p>To the girl who turns ordinary days into poetry.</p>
+                <p>May this new year bring you all the warmth, joy, laughter, and golden dreams your heart can hold. I’m endlessly grateful to celebrate you today, tomorrow, and every year after.</p>
+                <div class="letter-signoff">
+                  <p class="signoff-text">Forever & Always Yours, with all my love ♡</p>
+                  <div class="signoff-monogram" id="monogram-badge">M</div>
+                </div>
+              </div>
+
+              <!-- Audio Player Widget -->
+              <div class="player-widget">
+                <div class="player-left">
+                  <button class="play-toggle-btn" id="player-play-btn">▶</button>
+                </div>
+                <div class="player-info">
+                  <div class="track-title">Acoustic Birthday Serenade</div>
+                  <div class="track-status">Playing softly in background ♫</div>
+                </div>
+                <div class="mini-eq" id="mini-eq-bars">
+                  <span></span><span></span><span></span><span></span>
+                </div>
+              </div>
+
+            </div>
+          </div>
+
+          <!-- Right Page: The Birthday Cake & Candle Ritual -->
+          <div class="page-half right-page finale-right video-focus">
+            <div class="page-texture"></div>
+            <div class="corner-bracket top-right"></div>
+            <div class="page-inner">
+              <div class="page-meta">
+                <span class="tag">THE RITUAL</span>
+                <span class="era-tag">🎉 MAKE A WISH</span>
+              </div>
+
+              <div class="ritual-header">
+                <h2 class="serif-headline">Make a Secret Wish</h2>
+                <p class="ritual-instruction">Whisper a wish deep in your heart. Then blow softly toward your microphone or tap the gentle breeze below!</p>
+              </div>
+
+              <!-- Birthday Video Overlay (Plays first, cake reveals after 60s) -->
+              <div class="video-overlay" id="video-overlay">
+                <video class="birthday-video" id="birthday-video" playsinline preload="metadata">
+                  <source src="assets/birthday-video.mp4" type="video/mp4">
+                  Your browser does not support the video tag.
+                </video>
+                <div class="video-controls-bar">
+                  <button class="video-play-btn" id="video-play-btn" aria-label="Play video">▶</button>
+                  <div class="video-progress-wrap" id="video-progress-wrap">
+                    <div class="video-progress-bar" id="video-progress-bar"></div>
+                  </div>
+                  <span class="video-time" id="video-time-display">0:00 / 0:00</span>
+                  <button class="video-mute-btn" id="video-mute-btn" aria-label="Toggle mute">🔊</button>
+                </div>
+                <div class="video-reveal-hint hidden" id="video-reveal-hint">
+                  <span>✦ The cake is waiting below — scroll down or keep watching ✦</span>
+                </div>
+              </div>
+
+              <!-- 3D Pop-Up Card Cake Stage (Matching Reference Image) -->
+              <div class="popup-card-stage" id="cake-ritual-stage">
+                <!-- Pop-Up Card Folded Background Panels -->
+                <div class="popup-backdrop">
+                  <div class="backdrop-border-gold"></div>
+                  <!-- Festive Bunting Pennant Banners -->
+                  <div class="bunting-garland left-bunting">
+                    <span class="pennant pink"></span>
+                    <span class="pennant gold"></span>
+                    <span class="pennant pink"></span>
+                    <span class="pennant gold"></span>
+                  </div>
+                  <div class="bunting-garland right-bunting">
+                    <span class="pennant gold"></span>
+                    <span class="pennant burgundy"></span>
+                    <span class="pennant gold"></span>
+                    <span class="pennant pink"></span>
+                  </div>
+
+                  <!-- Golden Streamers & Sparkles -->
+                  <div class="streamer-ribbon left-streamer"></div>
+                  <div class="streamer-ribbon right-streamer"></div>
+                  <div class="golden-sparkles">
+                    <span class="g-star g1">✦</span>
+                    <span class="g-star g2">⋆</span>
+                    <span class="g-star g3">✦</span>
+                    <span class="g-star g4">⋆</span>
+                    <span class="g-star g5">✦</span>
+                  </div>
+
+                  <!-- Happy Birthday Golden Script on Right Flap -->
+                  <div class="backdrop-greeting">
+                    <span class="script-happy-birthday">Happy Birthday!</span>
+                  </div>
+                </div>
+
+                <!-- 3D Pop-Up Gift Boxes on Left & Right Sides -->
+                <div class="popup-gift-box left-gift" title="Birthday Surprise">
+                  <div class="gift-lid">
+                    <div class="gift-ribbon-bow gold-bow">🎀</div>
+                  </div>
+                  <div class="gift-body pink-box">
+                    <div class="gift-strap gold-strap"></div>
+                  </div>
+                </div>
+
+                <div class="popup-gift-box right-gift" title="Birthday Surprise">
+                  <div class="gift-lid">
+                    <div class="gift-ribbon-bow burgundy-bow">🎀</div>
+                  </div>
+                  <div class="gift-body cream-spotted-box">
+                    <div class="gift-strap burgundy-strap"></div>
+                  </div>
+                </div>
+
+                <!-- Pop-Up Stepped Paper Risers & 3-Tier Cake -->
+                <div class="popup-cake-assembly">
+                  <!-- Stepped Paper Support Risers -->
+                  <div class="paper-riser riser-top"></div>
+                  <div class="paper-riser riser-mid"></div>
+                  <div class="paper-riser riser-bot"></div>
+
+                  <!-- Row of 5 Striped Birthday Candles with Glowing Flames -->
+                  <div class="candles-container five-candles">
+                    <!-- Candle 1 -->
+                    <div class="candle candle-1">
+                      <div class="flame" id="flame-1">
+                        <div class="flame-glow"></div>
+                        <div class="flame-core"></div>
+                      </div>
+                      <div class="smoke" id="smoke-1"></div>
+                      <div class="wick"></div>
+                      <div class="candle-stick candle-red-stripe"></div>
+                    </div>
+
+                    <!-- Candle 2 -->
+                    <div class="candle candle-2">
+                      <div class="flame" id="flame-2">
+                        <div class="flame-glow"></div>
+                        <div class="flame-core"></div>
+                      </div>
+                      <div class="smoke" id="smoke-2"></div>
+                      <div class="wick"></div>
+                      <div class="candle-stick candle-gold-stripe"></div>
+                    </div>
+
+                    <!-- Candle 3 (Center) -->
+                    <div class="candle candle-3">
+                      <div class="flame" id="flame-3">
+                        <div class="flame-glow"></div>
+                        <div class="flame-core"></div>
+                      </div>
+                      <div class="smoke" id="smoke-3"></div>
+                      <div class="wick"></div>
+                      <div class="candle-stick candle-burgundy-stripe"></div>
+                    </div>
+
+                    <!-- Candle 4 -->
+                    <div class="candle candle-4">
+                      <div class="flame" id="flame-4">
+                        <div class="flame-glow"></div>
+                        <div class="flame-core"></div>
+                      </div>
+                      <div class="smoke" id="smoke-4"></div>
+                      <div class="wick"></div>
+                      <div class="candle-stick candle-gold-stripe"></div>
+                    </div>
+
+                    <!-- Candle 5 -->
+                    <div class="candle candle-5">
+                      <div class="flame" id="flame-5">
+                        <div class="flame-glow"></div>
+                        <div class="flame-core"></div>
+                      </div>
+                      <div class="smoke" id="smoke-5"></div>
+                      <div class="wick"></div>
+                      <div class="candle-stick candle-red-stripe"></div>
+                    </div>
+                  </div>
+
+                  <!-- CAKE TOP TIER -->
+                  <div class="cake-tier tier-top-cake">
+                    <!-- Whipped Cream Crown -->
+                    <div class="whipped-cream-row">
+                      <span class="cream-peak">☁</span>
+                      <span class="cream-peak">☁</span>
+                      <span class="cream-peak">☁</span>
+                      <span class="cream-peak">☁</span>
+                    </div>
+                    <!-- Scalloped Pink Lace Fringe with Eyelet Cutouts -->
+                    <div class="scalloped-lace lace-top">
+                      <span class="scallop-petal"></span>
+                      <span class="scallop-petal"></span>
+                      <span class="scallop-petal"></span>
+                      <span class="scallop-petal"></span>
+                      <span class="scallop-petal"></span>
+                      <span class="scallop-petal"></span>
+                    </div>
+                    <div class="tier-cream-body">
+                      <div class="gold-piping-line"></div>
+                    </div>
+                  </div>
+
+                  <!-- CAKE MIDDLE TIER -->
+                  <div class="cake-tier tier-mid-cake">
+                    <!-- Garnish: Strawberries, Roses & Cream Dollops -->
+                    <div class="garnish-row mid-garnish">
+                      <span class="garnish-berry">🫐</span>
+                      <span class="garnish-rose">🌹</span>
+                      <span class="garnish-cream">☁</span>
+                      <span class="garnish-strawberry">🍓</span>
+                      <span class="garnish-cream">☁</span>
+                      <span class="garnish-rose">🌹</span>
+                      <span class="garnish-berry">🫐</span>
+                    </div>
+                    <!-- Scalloped Pink Lace -->
+                    <div class="scalloped-lace lace-mid">
+                      <span class="scallop-petal"></span>
+                      <span class="scallop-petal"></span>
+                      <span class="scallop-petal"></span>
+                      <span class="scallop-petal"></span>
+                      <span class="scallop-petal"></span>
+                      <span class="scallop-petal"></span>
+                      <span class="scallop-petal"></span>
+                      <span class="scallop-petal"></span>
+                    </div>
+                    <div class="tier-cream-body">
+                      <div class="gold-piping-line"></div>
+                    </div>
+                  </div>
+
+                  <!-- CAKE BOTTOM TIER -->
+                  <div class="cake-tier tier-bot-cake">
+                    <!-- Garnish: Whipped Cream Peaks, Strawberries, Sugar Roses -->
+                    <div class="garnish-row bot-garnish">
+                      <span class="garnish-rose">🌹</span>
+                      <span class="garnish-berry">🫐</span>
+                      <span class="garnish-cream">☁</span>
+                      <span class="garnish-strawberry">🍓</span>
+                      <span class="garnish-cream">☁</span>
+                      <span class="garnish-strawberry">🍓</span>
+                      <span class="garnish-cream">☁</span>
+                      <span class="garnish-berry">🫐</span>
+                      <span class="garnish-rose">🌹</span>
+                    </div>
+
+                    <!-- Scalloped Pink Lace with Eyelet Holes -->
+                    <div class="scalloped-lace lace-bot">
+                      <span class="scallop-petal"></span>
+                      <span class="scallop-petal"></span>
+                      <span class="scallop-petal"></span>
+                      <span class="scallop-petal"></span>
+                      <span class="scallop-petal"></span>
+                      <span class="scallop-petal"></span>
+                      <span class="scallop-petal"></span>
+                      <span class="scallop-petal"></span>
+                      <span class="scallop-petal"></span>
+                      <span class="scallop-petal"></span>
+                    </div>
+
+                    <div class="tier-cream-body">
+                      <!-- Centerpiece: Large Burgundy Satin Ribbon Bow with Gold Trim -->
+                      <div class="center-ribbon-bow">
+                        <div class="bow-knot"></div>
+                        <div class="bow-loop loop-left"></div>
+                        <div class="bow-loop loop-right"></div>
+                        <div class="bow-tail tail-left"></div>
+                        <div class="bow-tail tail-right"></div>
+                      </div>
+                      <div class="gold-filigree-base"></div>
+                    </div>
+                  </div>
+
+                  <!-- Folded Pop-Up Card Base Floor with Gold Trim -->
+                  <div class="popup-card-floor">
+                    <div class="floor-gold-scallop"></div>
+                    <div class="floor-burgundy-edge"></div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Ritual Controls -->
+              <div class="ritual-controls">
+                <button class="pill-btn mic-btn burgundy-pill" id="mic-blow-btn">
+                  <span class="icon">🎤</span>
+                  <span id="mic-btn-label">Enable Mic to Blow Out Candles</span>
+                </button>
+                
+                <button class="pill-btn tap-blow-btn outline-pill" id="tap-blow-btn">
+                  <span class="icon">💨</span>
+                  <span>Tap Gentle Breeze to Blow Out</span>
+                </button>
+
+                <button class="pill-btn relight-btn gold-pill hidden" id="relight-btn">
+                  <span class="icon">🕯️</span>
+                  <span>Relight Candles to Wish Again</span>
+                </button>
+              </div>
+
+              <!-- Wish Celebration Message Banner -->
+              <div class="wish-success-card hidden" id="wish-success-card">
+                <div class="success-stars">✨ ✦ 🌟 ✦ ✨</div>
+                <h3 class="success-title">Your wish has ascended to the stars!</h3>
+                <p class="success-sub" id="success-birthday-message">Happy 24th Birthday, Niharika! May every dream you wished tonight bloom beautifully.</p>
+                <div class="confetti-hint">✦ Endless Love & Magic All Year Long ✦</div>
+              </div>
+
+            </div>
+          </div>
+        </section>
+
+        <!-- Dynamic 3D Page Turn Flipping Leaf Overlay -->
+        <div class="page-flipper" id="page-flipper">
+          <div class="flipper-face flipper-front" id="flipper-front">
+            <div class="flipper-shadow" id="flipper-front-shadow"></div>
+          </div>
+          <div class="flipper-face flipper-back" id="flipper-back">
+            <div class="flipper-shadow" id="flipper-back-shadow"></div>
+          </div>
+        </div>
+
+      </div><!-- /.book-spread -->
+
+      <!-- Bottom Book Navigation Bar -->
+      <footer class="book-nav-bar">
+        <div class="nav-left">
+          <button class="nav-btn" id="prev-page-btn" disabled>
+            <span class="arrow">←</span>
+            <span>Previous Page</span>
+          </button>
+        </div>
+
+        <div class="nav-center">
+          <div class="pagination-dots" id="pagination-dots">
+            <button class="page-dot active" data-page="1" title="Cover"></button>
+            <button class="page-dot" data-page="2" title="Memories Chapter"></button>
+            <button class="page-dot" data-page="3" title="Surprises & Scratch-offs"></button>
+            <button class="page-dot" data-page="4" title="The Grand Finale & Ritual"></button>
+          </div>
+          <span class="page-indicator" id="page-indicator-text">COVER • 1 OF 4</span>
+        </div>
+
+        <div class="nav-right">
+          <button class="nav-btn primary-nav-btn" id="next-page-btn">
+            <span>Turn Page</span>
+            <span class="arrow">→</span>
+          </button>
+        </div>
+      </footer>
+
+    </div><!-- /.book-container -->
+  </main>
+
+  <!-- ==============================================
+       MODALS & DIALOGS
+       ============================================== -->
+
+  <!-- Fullscreen Confetti Canvas -->
+  <canvas id="confetti-canvas"></canvas>
+
+  <!-- Keepsake Heart Postcard Dialog (Modern <dialog> with light-dismiss) -->
+  <dialog class="keepsake-dialog heart-modal-dialog" id="letter-dialog">
+    <div class="dialog-content heart-dialog-content">
+      <svg class="heart-modal-svg" viewBox="0 0 220 205" aria-hidden="true">
+        <defs>
+          <radialGradient id="modalHeartGrad" cx="50%" cy="40%" r="65%">
+            <stop offset="0%" stop-color="#fffdf9"/>
+            <stop offset="100%" stop-color="#f9ecef"/>
+          </radialGradient>
+        </defs>
+        <path d="M110 196 C110 196 10 134 10 66 C10 30 39 8 71 8 C92 8 104 21 110 33 C116 21 128 8 149 8 C181 8 210 30 210 66 C210 134 110 196 110 196 Z"
+              fill="url(#modalHeartGrad)" stroke="#cda851" stroke-width="3.2"/>
+        <path d="M110 187 C110 187 19 129 19 66 C19 35 44 16 71 16 C90 16 102 28 110 41 C118 28 130 16 149 16 C176 16 201 35 201 66 C201 129 110 187 110 187 Z"
+              fill="none" stroke="rgba(128,24,48,0.2)" stroke-width="1" stroke-dasharray="4 3"/>
+      </svg>
+      <div class="heart-dialog-inner">
+        <div class="dialog-header">
+          <span class="dialog-badge" id="dialog-letter-badge">ENVELOPE № 01</span>
+          <button class="dialog-close-btn" id="dialog-close-btn" aria-label="Close dialog">✕</button>
+        </div>
+        <div class="dialog-body">
+          <h3 class="dialog-title" id="dialog-letter-title">Open When You Need Love</h3>
+          <div class="dialog-divider">❦</div>
+          <div class="dialog-text" id="dialog-letter-text">
+            <!-- Injected dynamically -->
+          </div>
+        </div>
+        <div class="dialog-footer">
+          <button class="pill-btn burgundy-pill" id="dialog-done-btn">Fold &amp; Keep in Heart ♡</button>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Memory Filmstrip Dialog -->
+  <dialog class="keepsake-dialog" id="memory-dialog">
+    <div class="dialog-content memory-dialog-content">
+      <div class="dialog-header">
+        <span class="dialog-badge" id="memory-modal-badge">KEEPSAKE SNAPSHOT</span>
+        <button class="dialog-close-btn" id="memory-close-btn" aria-label="Close dialog">✕</button>
+      </div>
+      <div class="dialog-body">
+        <div class="memory-modal-img-wrap">
+          <img id="memory-modal-img" src="" alt="Memory">
+        </div>
+        <div class="memory-gallery-nav" id="memory-gallery-nav">
+          <button type="button" class="pill-btn outline-pill memory-nav-btn" id="memory-prev-btn">← Prev</button>
+          <span class="memory-counter" id="memory-counter">1 / 1</span>
+          <button type="button" class="pill-btn outline-pill memory-nav-btn" id="memory-next-btn">Next →</button>
+        </div>
+        <h3 class="dialog-title" id="memory-modal-title">Memory Title</h3>
+        <div class="dialog-divider">❦</div>
+        <p class="dialog-text" id="memory-modal-desc">Memory story text.</p>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Personalization Settings Dialog -->
+  <dialog class="keepsake-dialog" id="settings-dialog">
+    <div class="dialog-content settings-dialog-content">
+      <div class="dialog-header">
+        <span class="dialog-badge">CUSTOMIZE FOR HER</span>
+        <button class="dialog-close-btn" id="settings-close-btn" aria-label="Close settings">✕</button>
+      </div>
+      <div class="dialog-body">
+        <h3 class="dialog-title">Personalize This Birthday Card</h3>
+        <p class="dialog-intro">Customize the names, age, dates, and sign-offs so this keepsake is 100% tailor-made for your girlfriend:</p>
+        
+        <form class="settings-form" id="settings-form" onsubmit="return false;">
+          <div class="form-row">
+            <div class="form-group">
+              <label for="cfg-name">Her Name:</label>
+              <input type="text" id="cfg-name" value="Niharika">
+            </div>
+            <div class="form-group">
+              <label for="cfg-childhood-name">Childhood Nickname:</label>
+              <input type="text" id="cfg-childhood-name" value="Little Niharika">
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="cfg-age">Age Celebrating:</label>
+              <input type="number" id="cfg-age" value="24">
+            </div>
+            <div class="form-group">
+              <label for="cfg-birth-year">Birth Year:</label>
+              <input type="number" id="cfg-birth-year" value="1995">
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="cfg-date">Birthday Date:</label>
+            <input type="text" id="cfg-date" value="November 30th">
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="cfg-signoff-monogram">Your Initial Monogram:</label>
+              <input type="text" id="cfg-signoff-monogram" maxlength="2" value="M">
+            </div>
+            <div class="form-group">
+              <label for="cfg-prize-1">Scratch-Off Prize 1:</label>
+              <input type="text" id="cfg-prize-1" value="Candlelit Dinner & Unlimited Dessert">
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="cfg-prize-2">Scratch-Off Prize 2:</label>
+            <input type="text" id="cfg-prize-2" value="Cozy Weekend Roadtrip & Cabin Retreat">
+          </div>
+
+          <div class="form-actions">
+            <button type="button" class="pill-btn gold-pill" id="save-settings-btn">Save Changes ✨</button>
+            <button type="button" class="pill-btn outline-pill" id="reset-settings-btn">Reset Defaults</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Hidden File Input for Image Upload -->
+  <input type="file" id="file-uploader" accept="image/*" style="display: none;">
+
+  <!-- Scripts -->
+  <script src="script.js"></script>
+</body>
+</html>

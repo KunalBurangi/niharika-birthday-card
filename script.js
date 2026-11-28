@@ -284,6 +284,11 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     pageIndicatorText.textContent = pageTitles[currentPage - 1];
+    if (currentPage === 2) {
+      startTimelineAutoplay();
+    } else {
+      stopTimelineAutoplay();
+    }
     if (currentPage === 4) {
       stopMusic(false);
     } else {
@@ -552,20 +557,42 @@ document.addEventListener('DOMContentLoaded', () => {
       });
     };
 
+    const preloadImage = (src) => new Promise((resolve) => {
+      const img = new Image();
+      img.onload = resolve;
+      img.onerror = resolve;
+      img.src = src;
+    });
+
     if (animate) {
       tlPhotoLeft.classList.add('fading');
       tlPhotoRight.classList.add('fading');
-      setTimeout(() => {
+      Promise.all([
+        preloadImage(slide.left),
+        preloadImage(slide.right),
+        new Promise((r) => setTimeout(r, 280))
+      ]).then(() => {
         updateContent();
         tlPhotoLeft.classList.remove('fading');
         tlPhotoRight.classList.remove('fading');
-      }, 280);
+      });
     } else {
       updateContent();
     }
   }
 
+  let preloadedAllTimeline = false;
+  function preloadAllTimelineImages() {
+    if (preloadedAllTimeline) return;
+    preloadedAllTimeline = true;
+    timelineSlides.forEach((s) => {
+      const i1 = new Image(); i1.src = s.left;
+      const i2 = new Image(); i2.src = s.right;
+    });
+  }
+
   function startTimelineAutoplay() {
+    preloadAllTimelineImages();
     stopTimelineAutoplay();
     if (tlPaused) return;
     tlTimer = setInterval(() => {
@@ -608,20 +635,8 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 
-  // Initialize first slide and observe Page 2 active state
+  // Initialize first slide
   renderTimelineSlide(0, false);
-
-  if (bookSpread) {
-    const page2Observer = new MutationObserver(() => {
-      const page2 = document.querySelector('.spread-page[data-page="2"]');
-      if (page2 && page2.classList.contains('active')) {
-        startTimelineAutoplay();
-      } else {
-        stopTimelineAutoplay();
-      }
-    });
-    page2Observer.observe(bookSpread, { childList: false, subtree: true, attributes: true, attributeFilter: ['class'] });
-  }
 
   // --------------------------------------------------------------------------
   // 7. HEART-SHAPED ENVELOPES -> HEART-SHAPED POSTCARD MODAL (Page 3)
